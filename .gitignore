@@ -1,0 +1,10 @@
+.dev.vars
+.wrangler/
+node_modules/
+*.sqlite
+*.sqlite3
+.DS_Store
+# Real account data must never enter git
+exports/
+backups/
+*.backup.csv
