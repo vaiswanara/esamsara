@@ -10,7 +10,7 @@ Amounts are integer **paise** everywhere in the API. Dates `YYYY-MM-DD`.
 > into your own terminal prompt or directly into the Cloudflare dashboard.
 > If a secret ever passes through chat, treat it as leaked and rotate it.
 
-## Layout
+## Layout..
 
 ```
 schema.sql                  D1 schema (books seeded: father, srikanth)
