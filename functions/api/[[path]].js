@@ -6,7 +6,8 @@
 const BOOKS = ['father', 'srikanth'];
 const COOKIE = 'esamsara_session';
 const SESSION_SECONDS = 12 * 60 * 60;
-const PBKDF2_ITERATIONS = 210000;
+// Cloudflare Workers WebCrypto rejects PBKDF2 iterations above 100000.
+const PBKDF2_ITERATIONS = 100000;
 const RATE_LIMIT_FAILS = 5;
 const RATE_LIMIT_WINDOW_MS = 15 * 60 * 1000;
 
@@ -54,10 +55,10 @@ async function hashSecret(secret, iterations = PBKDF2_ITERATIONS) {
 
 async function verifySecret(secret, stored) {
   if (typeof secret !== 'string' || typeof stored !== 'string') return false;
-  const parts = stored.split('$');
+  const parts = stored.trim().split('$');
   if (parts.length !== 4 || parts[0] !== 'pbkdf2') return false;
   const iterations = Number(parts[1]);
-  if (!Number.isInteger(iterations) || iterations < 1 || iterations > 5000000) return false;
+  if (!Number.isInteger(iterations) || iterations < 1 || iterations > 100000) return false;
   let salt, expected;
   try { salt = b64decode(parts[2]); expected = b64decode(parts[3]); } catch { return false; }
   const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(secret), 'PBKDF2', false, ['deriveBits']);
@@ -600,7 +601,7 @@ async function handleLogin(db, env, request, body) {
 
   await run(db,
     'DELETE FROM login_attempts WHERE role = ? AND ip_hash = ? AND success = 0', role, ipHash);
-  const token = await signSession(env.SESSION_SECRET, role);
+  const token = await signSession(env.SESSION_SECRET.trim(), role);
   return json(
     { role, book: role === 'father' ? 'father' : null },
     200, { 'set-cookie': sessionCookie(token) });
@@ -635,7 +636,7 @@ async function route(context) {
     return json({ ok: true }, 200, { 'set-cookie': clearCookie });
   }
 
-  const session = await verifySession(env.SESSION_SECRET, parseCookies(request)[COOKIE]);
+  const session = await verifySession(env.SESSION_SECRET.trim(), parseCookies(request)[COOKIE]);
   if (!session) return err(401, 'login required');
   const actor = session.role;
 

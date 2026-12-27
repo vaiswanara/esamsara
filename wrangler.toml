@@ -4,12 +4,12 @@
 # here — set them as encrypted secrets in the Cloudflare dashboard or with
 # `npx wrangler pages secret put <NAME>`. Never commit real secrets.
 
-name = "e-samsara"
+name = "esamsara"
 pages_build_output_dir = "public"
 compatibility_date = "2025-01-01"
 
 [[d1_databases]]
 binding = "DB"
-database_name = "e-samsara"
+database_name = "esamsara"
 # Replace with the id printed by: npx wrangler d1 create e-samsara
 database_id = "dcd6410e-61e6-4297-84e7-ac3dafa4a4ff"

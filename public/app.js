@@ -1,6 +1,6 @@
 'use strict';
-/* e-Samsara frontend — vanilla JS, no build step. Build 2026.12.27-1 */
-const BUILD = '2026.12.27-1';
+/* e-Samsara frontend — vanilla JS, no build step. Build 2026.12.27-2 */
+const BUILD = '2026.12.27-2';
 
 const I18N = {
 en:{app:'e-Samsara',login:'Login',logout:'Logout',srikanth:'Srikanth',father:'Father',password:'Password',pin:'4-digit PIN',

@@ -1,5 +1,5 @@
 /* e-Samsara service worker: cache the app shell only. Never cache /api. */
-const CACHE = 'e-samsara-shell-2026.12.27-1';
+const CACHE = 'e-samsara-shell-2026.12.27-2';
 const SHELL = ['/', '/index.html', '/app.js', '/styles.css', '/manifest.webmanifest', '/icon.svg'];
 
 self.addEventListener('install', (event) => {

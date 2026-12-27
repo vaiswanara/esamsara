@@ -140,6 +140,10 @@ test('hash/verify roundtrip and format', async () => {
   assert.equal(await _test.verifySecret('secret-123', h), true);
   assert.equal(await _test.verifySecret('wrong', h), false);
   assert.equal(await _test.verifySecret('secret-123', 'garbage'), false);
+  // Windows copy/paste whitespace around the stored hash must not break login.
+  assert.equal(await _test.verifySecret('secret-123', `  ${h}\r\n`), true);
+  // Cloudflare Workers WebCrypto rejects PBKDF2 iterations above 100000.
+  assert.ok(_test.PBKDF2_ITERATIONS <= 100000);
 });
 
 test('session sign/verify, tamper and wrong secret rejected', async () => {
