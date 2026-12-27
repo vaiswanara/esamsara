@@ -12,4 +12,4 @@ compatibility_date = "2025-01-01"
 binding = "DB"
 database_name = "e-samsara"
 # Replace with the id printed by: npx wrangler d1 create e-samsara
-database_id = "REPLACE_WITH_D1_DATABASE_ID"
+database_id = "dcd6410e-61e6-4297-84e7-ac3dafa4a4ff"
