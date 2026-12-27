@@ -22,8 +22,8 @@ const iterations = iterIdx >= 0 ? Number(args[iterIdx + 1]) : _test.PBKDF2_ITERA
 const positional = args.filter((a, i) =>
   !a.startsWith('--') && !(iterIdx >= 0 && i === iterIdx + 1));
 
-if (!Number.isInteger(iterations) || iterations < 1000) {
-  console.error('--iterations must be an integer >= 1000');
+if (!Number.isInteger(iterations) || iterations < 1000 || iterations > 100000) {
+  console.error('--iterations must be an integer between 1000 and 100000 (Cloudflare Workers limit)');
   process.exit(1);
 }
 

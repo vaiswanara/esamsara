@@ -10,7 +10,7 @@ Amounts are integer **paise** everywhere in the API. Dates `YYYY-MM-DD`.
 > into your own terminal prompt or directly into the Cloudflare dashboard.
 > If a secret ever passes through chat, treat it as leaked and rotate it.
 
-## Layout..
+## Layout
 
 ```
 schema.sql                  D1 schema (books seeded: father, srikanth)
@@ -40,7 +40,8 @@ Each prints one line. Keep them in your password manager until step 4.
 Do **not** pass the password as a command argument (shell history) and do
 not paste the outputs into chat.
 
-Hash format: `pbkdf2$210000$<saltB64>$<hashB64>` (PBKDF2-HMAC-SHA256).
+Cloudflare Workers caps PBKDF2 at 100000 iterations; do not raise it.
+Hash format: `pbkdf2$100000$<saltB64>$<hashB64>` (PBKDF2-HMAC-SHA256).
 
 ### 2. Create the D1 database
 
@@ -65,7 +66,7 @@ Either connect the GitHub repo in the Cloudflare dashboard
 directory `public`, no build command), or deploy directly:
 
 ```bash
-npx wrangler pages deploy public --project-name e-samsara
+npx wrangler pages deploy public --project-name esamsara
 ```
 
 Then, in the dashboard for the `e-samsara` Pages project:
@@ -81,9 +82,9 @@ Then, in the dashboard for the `e-samsara` Pages project:
 
    Or from terminal (each command prompts; paste only into the prompt):
    ```bash
-   npx wrangler pages secret put ADMIN_PASSWORD_HASH --project-name e-samsara
-   npx wrangler pages secret put FATHER_PIN_HASH --project-name e-samsara
-   npx wrangler pages secret put SESSION_SECRET --project-name e-samsara
+   npx wrangler pages secret put ADMIN_PASSWORD_HASH --project-name esamsara
+   npx wrangler pages secret put FATHER_PIN_HASH --project-name esamsara
+   npx wrangler pages secret put SESSION_SECRET --project-name esamsara
    ```
 3. Redeploy once after adding binding/secrets so they take effect.
 
