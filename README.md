@@ -1,4 +1,6 @@
+
 # e-Samsara — backend (Cloudflare Pages + D1)
+
 
 Household accounts app: two books (`father`, `srikanth`), admin password +
 father 4-digit PIN (view-only, his book only). Static frontend goes in
