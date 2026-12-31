@@ -1,0 +1,9 @@
+# Local development only: copy to .dev.vars (gitignored) and fill in.
+# Generate hashes with:  node tools/hash-secret.mjs        (admin password)
+#                        node tools/hash-secret.mjs --pin  (father 4-digit PIN)
+# SESSION_SECRET: any long random string, e.g. output of
+#   node -e "console.log(crypto.randomBytes(32).toString('hex'))"
+# NEVER paste real values into chat, git, or this example file.
+ADMIN_PASSWORD_HASH=pbkdf2$210000$REPLACE_SALT_B64$REPLACE_HASH_B64
+FATHER_PIN_HASH=pbkdf2$210000$REPLACE_SALT_B64$REPLACE_HASH_B64
+SESSION_SECRET=replace-with-long-random-string
